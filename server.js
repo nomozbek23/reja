@@ -1,80 +1,31 @@
-// console.log("Web Serverni boshlash");
-// const express = require("express");
-// const app = express();
-// // const epress = require("express");
-// // const app = express();
-// const http = require("http");
-
-// // 1: Kirish code
-// app.user(express.static("public"));
-// app.use(express.json());
-// app.use(express.urlencoded({ extended: true }));
-
-// // 2: Session code
-
-// // 3 Views vode
-// app.set("views", "views");
-// app.set("view engine", "ejs");
-
-// // 4 Routing Code
-// app.get("/", function (req, res) {
-//   res.end("Hello World");
-// });
-
-// const server = http.createServer(app);
-// let PORT = 3000;
-// server.listen(PORT, function () {
-//   console.log(`The server is running succesfully on port: ${PORT}`);
-// });
-
-console.log("Web serverni boshlash");
-
-const express = require("express");
 const http = require("http");
 
-const app = express();
-const fs = require("fs");
+const mongodb = require("mongodb");
 
-let user;
-fs.readFile("database/user.json", "utf8", (err, data) => {
-  if (err) {
-    console.log("ERROR:", err);
-  } else {
-    user = JSON.parse(data);
-  }
-});
+let db;
+const connectionString =
+  "mongodb+srv://nomozbekfayziyev23_db_user:FJsi0eMkRUVbP3B1@cluster0.hpvrkcw.mongodb.net/";
 
-// 1: Kirish code
-
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-// // 2: Session code
-
-// // 3 Views vode
-
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-// // 4 Routing Code
-app.get("/hello", function (req, res) {
-  res.end(`<h1>Hello World</h1>`);
-});
-app.get("/gift", function (req, res) {
-  res.end(`<h1>Siz sovgalar sahifasidasiz</h1>`);
-});
-app.get("/", function (req, res) {
-  res.render("reja");
-});
-
-app.get("/author", (req, res) => {
-  res.render("author", { user: user });
-});
-
-const server = http.createServer(app);
-const PORT = 3000;
-server.listen(PORT, () => {
-  console.log(
-    `This server is running successfully on port: ${PORT}, http://localhost:${PORT}`,
-  );
-});
+mongodb.connect(
+  connectionString,
+  {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  },
+  (err, client) => {
+    if (err) console.log("Error on connection MongoDB");
+    else {
+      console.log("MongoDB connection succeed");
+      module.exports = client;
+      console.log(client);
+      const app = require("./app");
+      const server = http.createServer(app);
+      const PORT = 3000;
+      server.listen(PORT, () => {
+        console.log(
+          `This server is running successfully on port: ${PORT}, http://localhost:${PORT}`,
+        );
+      });
+    }
+  },
+);
