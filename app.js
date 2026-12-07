@@ -59,14 +59,39 @@ app.set("views", "views");
 app.set("view engine", "ejs");
 
 // // 4 Routing Code
+app.post("/create-item", function (req, res) {
+  console.log("user entered /create-item");
+  const new_reja = req.body.item;
+  db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+    if (err) {
+      console.log(err);
+      res.end("something went wrong");
+    } else {
+      res.end("successfully added");
+    }
+  });
+});
+
 app.get("/hello", function (req, res) {
   res.end(`<h1>Hello World</h1>`);
 });
+
 app.get("/gift", function (req, res) {
   res.end(`<h1>Siz sovgalar sahifasidasiz</h1>`);
 });
+
 app.get("/", function (req, res) {
-  res.render("reja");
+  console.log("user entered /");
+  db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+      if (err) {
+        console.log(err);
+        res.end("something went wrong");
+      } else {
+        res.render("reja", { items: data });
+      }
+    });
 });
 
 app.get("/author", (req, res) => {

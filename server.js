@@ -4,7 +4,7 @@ const mongodb = require("mongodb");
 
 let db;
 const connectionString =
-  "mongodb+srv://nomozbekfayziyev23_db_user:FJsi0eMkRUVbP3B1@cluster0.hpvrkcw.mongodb.net/";
+  "mongodb+srv://nomozbekfayziyev23_db_user:FJsi0eMkRUVbP3B1@cluster0.hpvrkcw.mongodb.net/Reja?retryWrites=true&w=majority";
 
 mongodb.connect(
   connectionString,
