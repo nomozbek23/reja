@@ -1,3 +1,26 @@
+// TASK B:
+
+// Masalani izohi
+
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha
+// stringda qatnashgan raqamlarni sonini bizga return qilsin.
+// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+
+// masalani yechimi:
+
+function countDigits(str) {
+  let count = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] >= "0" && str[i] <= "9") {
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log(countDigits("3hhgv5yjn34gv54"));
+
+// =================================================================
 // //A-task
 // afasdfsdfa
 // WebGLTransformFeedbackfasdf
@@ -120,24 +143,4 @@
 
 // =================================================================
 
-// TASK B:
-
-// Masalani izohi
-
-// Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha
-// stringda qatnashgan raqamlarni sonini bizga return qilsin.
-// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
-
-// masalani yechimi:
-
-function countDigits(str) {
-  let count = 0;
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] >= "0" && str[i] <= "9") {
-      count++;
-    }
-  }
-  return count;
-}
-
-console.log(countDigits("3hhgv5yjn34gv54"));
+/
