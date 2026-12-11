@@ -11,47 +11,47 @@
 
 // masalani yechimi:
 
-class Shop {
-  constructor(non, cola, lagmon) {
-    this.non = non;
-    this.cola = cola;
-    this.lagmon = lagmon;
-  }
+// class Shop {
+//   constructor(non, cola, lagmon) {
+//     this.non = non;
+//     this.cola = cola;
+//     this.lagmon = lagmon;
+//   }
 
-  vaqt() {
-    const now = new Date();
-    return `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
-  }
-  qoldiq() {
-    return `hozir ${this.vaqt()} da ${this.non}ta non,${this.lagmon}ta lagmon, ${this.cola}ta cola bor `;
-  }
-  sotish(nomi, miqdor) {
-    if (nomi === "non") this.non -= miqdor;
-    if (nomi === "lagmon") this.lagmon -= miqdor;
-    if (nomi === "cola") this.cola -= miqdor;
+//   vaqt() {
+//     const now = new Date();
+//     return `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+//   }
+//   qoldiq() {
+//     return `hozir ${this.vaqt()} da ${this.non}ta non,${this.lagmon}ta lagmon, ${this.cola}ta cola bor `;
+//   }
+//   sotish(nomi, miqdor) {
+//     if (nomi === "non") this.non -= miqdor;
+//     if (nomi === "lagmon") this.lagmon -= miqdor;
+//     if (nomi === "cola") this.cola -= miqdor;
 
-    const javob = `Hozir ${this.vaqt()}da ${miqdor}ta ${nomi} sotildi.`;
-    console.log(javob);
-    return javob;
-  }
-  qabul(mahsulot, miqdor) {
-    if (mahsulot === "non") this.non += miqdor;
-    if (mahsulot === "lagmon") this.lagmon += miqdor;
-    if (mahsulot === "cola") this.cola += miqdor;
+//     const javob = `Hozir ${this.vaqt()}da ${miqdor}ta ${nomi} sotildi.`;
+//     console.log(javob);
+//     return javob;
+//   }
+//   qabul(mahsulot, miqdor) {
+//     if (mahsulot === "non") this.non += miqdor;
+//     if (mahsulot === "lagmon") this.lagmon += miqdor;
+//     if (mahsulot === "cola") this.cola += miqdor;
 
-    const javob = `Hozir ${this.vaqt()}da ${miqdor}ta ${mahsulot} qabul qilindi.`;
-    console.log(javob);
-    return javob;
-  }
-}
+//     const javob = `Hozir ${this.vaqt()}da ${miqdor}ta ${mahsulot} qabul qilindi.`;
+//     console.log(javob);
+//     return javob;
+//   }
+// }
 
-const shop = new Shop(4, 5, 2);
-console.log(shop.qoldiq());
-shop.sotish("non", 3);
-shop.sotish("cola", 1);
-shop.sotish("lagmon", 2);
-console.log(shop.qoldiq());
-shop.qabul("non", 4);
+// const shop = new Shop(4, 5, 2);
+// console.log(shop.qoldiq());
+// shop.sotish("non", 3);
+// shop.sotish("cola", 1);
+// shop.sotish("lagmon", 2);
+// console.log(shop.qoldiq());
+// shop.qabul("non", 4);
 
 // =================================================================
 

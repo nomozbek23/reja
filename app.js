@@ -79,12 +79,34 @@ app.post("/delete-item", (req, res) => {
   // res.end("done");
 });
 
+app.post("/edit-item", (req, res) => {
+  const data = req.body;
+  console.log(data);
+  db.collection("plans").findOneAndUpdate(
+    {
+      _id: new mongodb.ObjectId(data.id),
+    },
+    { $set: { reja: data.new_input } },
+    function (err, data) {
+      res.json({ state: "success" });
+    },
+  );
+});
+
 app.get("/hello", function (req, res) {
   res.end(`<h1>Hello World</h1>`);
 });
 
 app.get("/gift", function (req, res) {
   res.end(`<h1>Siz sovgalar sahifasidasiz</h1>`);
+});
+
+app.post("/delete-all", (req, res) => {
+  if (req.body.delete_all) {
+    db.collection("plans").deleteMany(function () {
+      res.json({ state: "hamma rejalar ochirildi" });
+    });
+  }
 });
 
 app.get("/", function (req, res) {
